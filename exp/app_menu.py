@@ -23,7 +23,7 @@ from PyQt6.QtCore import Qt
 # Import the cube module — this is the "same framework, different file"
 # integration point. configure_surface_format() must run before QApplication
 # is constructed, and CubeWidget is the actual 3D view we embed.
-from cube_pyopengl import CubeWidget, configure_surface_format
+from app_cube import CubeWidget, configure_surface_format
 from solver_thread import SolverThread
 
 
