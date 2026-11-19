@@ -36,7 +36,7 @@ class BaseSolver:
         else:
             raise Exception("Solver initialised with non cube array")
         
-        self.checks = []
+        self.check_combinations = []
     
     def apply_cycles(self, cycles: list) -> bytearray:
         """Applies a singular move (a cycle)
@@ -81,7 +81,7 @@ class BaseSolver:
         return bytearray(self.curr_state[i] for i in perm)
 
 
-    def check(self) -> bool:
+    def check_state(self) -> bool:
         """Checks whether the state is considered "solved" for this step
 
         Returns
@@ -90,15 +90,20 @@ class BaseSolver:
             Whether the checks have passed
         """
 
-        for check in self.checks:
-            for group in check:
-                for i in range(len(group)-1):
-                    if self.curr_state[group[i]] != self.curr_state[group[i+1]]:
-                        return False
-        return True
+        for check_combination in self.check_combinations:
+            passed_check = True
+            for check in check_combination:
+                if passed_check == False: break
+                for i in range(len(check)-1):
+                    if self.curr_state[check[i]] != self.curr_state[check[i+1]]:
+                        passed_check = False
+                        break
+            if passed_check:
+                return True
+        return False
 
-    def create_check(self, *cycle_intersects) -> None:
-        """"Creates a check by looking at which cycles intersect and where, 
+    def create_check_combination(self, *cycle_intersects) -> None:
+        """"Creates a check combination by looking at which cycles intersect and where, 
         and stores every "part_side" that is on at least two of the cycles input in a list
         which is then stored
 
@@ -108,7 +113,7 @@ class BaseSolver:
             The cycles to find the intersections of
         """
 
-        checks = []
+        check_combination = []
         for i in range(len(cycle_intersects)):
             check = []
             part_sides = []
@@ -141,8 +146,8 @@ class BaseSolver:
                 if len(group) != 1:
                     new_check.append(group)
             
-            checks.append(new_check)
-        self.checks += checks
+            check_combination.append(new_check)
+        self.check_combinations += check_combination
 
     def reset_curr(self) -> None:
         """Resets the current state to the initial state"""
@@ -180,13 +185,12 @@ class BaseSolver:
                 for move in move_seq:
                     move_cycles = translator.translate_move(move)
                     self.apply_cycles(move_cycles)
-                if self.check():
+                if self.check_state():
                     p_solns.append(combination)
                 self.reset_curr()
 
             # Remove any "duplicates"
             to_remove = []
-            print(p_solns)
             for i in range(len(p_solns)-1):
                 for j in range(i+1, len(p_solns)):
                     if p_solns[j].startswith(p_solns[i]):
@@ -259,8 +263,8 @@ if __name__ == "__main__":
     newSolver.save_state()
 
 
-    newSolver.create_check([cube_data.U_CYCLES, cube_data.R_CYCLES, cube_data.M_CYCLES])
-    print(newSolver.checks)
+    newSolver.create_check_combination([cube_data.U_CYCLES, cube_data.R_CYCLES, cube_data.M_CYCLES])
+    print(newSolver.check_combinations)
     print(newSolver.find_move_solns(10,5, "U", "F", "F'", "U'"))
 
     
