@@ -56,11 +56,16 @@ class BaseSolver:
         for cycle in cycles:
             if len(cycle) == 1:
                 continue
-            a, b, c, d = cycle
-            new[b] = self.curr_state[a]
-            new[c] = self.curr_state[b]
-            new[d] = self.curr_state[c]
-            new[a] = self.curr_state[d]
+            if len(cycle) == 2:
+                a, b = cycle
+                new[b] = self.curr_state[a]
+                new[a] = self.curr_state[b]
+            if len(cycle) == 4:
+                a, b, c, d = cycle
+                new[b] = self.curr_state[a]
+                new[c] = self.curr_state[b]
+                new[d] = self.curr_state[c]
+                new[a] = self.curr_state[d]
         self.curr_state = new
         return self.curr_state
 
@@ -265,6 +270,6 @@ if __name__ == "__main__":
 
     newSolver.create_check_combination([cube_data.U_CYCLES, cube_data.R_CYCLES, cube_data.M_CYCLES])
     print(newSolver.check_combinations)
-    print(newSolver.find_move_solns(10,5, "U", "F", "F'", "U'"))
+    print(newSolver.find_move_solns(10,5, "U", "F", "F'", "U'", "U2", "F2"))
 
     
