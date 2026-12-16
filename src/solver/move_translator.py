@@ -1,4 +1,4 @@
-from cube_data import *
+from solver.cube_data import *
 
 class MoveTranslator:
     """A class that translates move information from text to cycles"""
@@ -97,3 +97,4 @@ if __name__ == "__main__":
     print(t.translate_move("U'"))
     print(t.translate_move("F"))
     print(t.translate_move("F'"))
+    print(t.translate_move("F2"))

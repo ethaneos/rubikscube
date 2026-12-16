@@ -1,7 +1,7 @@
 import copy
-from cube_data import *
-from move_translator import *
-from string_iterator import *
+from solver.cube_data import *
+from solver.move_translator import *
+from solver.string_iterator import *
 
 class BaseSolver:
     """A basic solver, one that each step of solving a cube will be based on"""
@@ -37,6 +37,7 @@ class BaseSolver:
             raise Exception("Solver initialised with non cube array")
         
         self.check_combinations = []
+        self.cube_data = CubeData
     
     def apply_cycles(self, cycles: list) -> bytearray:
         """Applies a singular move (a cycle)
